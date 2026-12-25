@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masonry Dojo</title>
+<meta name="description" content="Claude Opus 5.6 laid three bricks along chalk lines within 5 mm in all 20 main scenes, without masonry demonstrations or fine-tuning.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Masonry Dojo: Evaluating General-Purpose Large Language Models for Precision Robotic Construction">
+<meta property="og:description" content="Claude Opus 5.6 laid three bricks along chalk lines within 5 mm in all 20 main scenes, without masonry demonstrations or fine-tuning.">
+<meta property="og:image" content="https://choikichang.github.io/masonry-dojo/assets/og.jpg">
+<meta property="og:url" content="https://choikichang.github.io/masonry-dojo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://choikichang.github.io/masonry-dojo/">
+<link rel="alternate" hreflang="en" href="https://choikichang.github.io/masonry-dojo/">
+<link rel="alternate" hreflang="ko" href="https://choikichang.github.io/masonry-dojo/ko/">
+<link rel="icon" href="https://choikichang.github.io/robotics/assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="wide head">
+  <a class="logo" href="https://choikichang.github.io/robotics/en/">
+    <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M20 3c-3 0-5 2-7 4C10 9 5 10 1 9c3 3 7 5 11 5 1 0 2 1 3 2l5 6 5-6c1-1 2-2 3-2 4 0 8-2 11-5-4 1-9 0-12-2-2-2-4-4-7-4z" fill="currentColor"/></svg>
+    MANTA Robotics
+  </a>
+  <a class="lang" href="ko/index.html" hreflang="ko" lang="ko">한국어</a>
+  <h1 lang="en">Masonry Dojo:<br>Evaluating General‑Purpose Large Language Models for Precision Robotic Construction</h1>
+  <p class="authors">Kichang Choi</p>
+  <p class="affil">Smart Infrastructure Laboratory, Yonsei University</p>
+  <ul class="links">
+    <li><span>Paper (coming soon)</span></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#citation">BibTeX</a></li>
+  </ul>
+</header>
+
+<main>
+<div class="wide">
+  <figure class="teaser">
+    <video controls muted loop playsinline preload="metadata" width="1280" height="720" poster="assets/poster-recovery.jpg" src="assets/demo-recovery.mp4" aria-label="Claude Opus 5.6 drops a brick, picks it up again and finishes the course"></video>
+    <figcaption>Claude Opus 5.6 drops a brick, lays the other two, then returns to pick it up and finish the course. Isaac Sim, 2x speed.</figcaption>
+  </figure>
+</div>
+
+<section class="wide" id="abstract">
+  <div class="text">
+    <h2>Abstract</h2>
+    <p>Robots could improve productivity in the construction industry by automating repetitive tasks requiring precision. However, adapting a manipulation policy to a new task can require additional demonstrations, and placement errors may still exceed tolerances. This paper examines whether general-purpose large language models (LLMs) can achieve millimeter-scale placement precision without task-specific fine-tuning. The Masonry Dojo benchmark simulates how bricklayers lay the first course along chalk lines. Without masonry demonstrations, two LLMs selected actions from observations and a fixed instruction. Five policies learned from 100 expert demonstrations generated using ground-truth coordinates. Claude Opus 5.6 placed all three brick centers within 5 mm of their targets along both wall axes in all 20 main scenes. The best-performing learned policy, Diffusion Policy, succeeded only once. Opus 5.6 met the 5 mm center spacing tolerance for all 40 adjacent pairs. These findings suggest that LLMs could broaden the use of robots in precision construction tasks.</p>
+
+  </div>
+</section>
+
+<section class="wide" id="videos">
+  <h2>Videos</h2>
+  <p class="text">Each clip shows the four camera views. The wrist camera is at the top left. The top right and bottom left views show the chalk lines, and the bottom right view shows the pallet. The time the model spends thinking is not shown.</p>
+  <div class="pair">
+    <figure><video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/poster-precise.jpg" src="assets/demo-precise.mp4" aria-label="Precise placement"></video>
+      <figcaption><strong>Precise placement.</strong> The model grips the first brick again several times before moving it.</figcaption></figure>
+    <figure><video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/poster-fast.jpg" src="assets/demo-fast.mp4" aria-label="Fast placement"></video>
+      <figcaption><strong>Fast placement.</strong> The model lays the three bricks one after another.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wide" id="overview">
+  <h2>Overview</h2>
+  <div class="text">
+    <p>A learned policy needs demonstrations of the task. A general-purpose LLM can read an instruction, look at the images and choose the next gripper pose with its weights unchanged. We compare the two approaches on a construction task where a few millimeters decide success.</p>
+  </div>
+  <figure class="fig">
+      <a href="assets/fig-overview.webp" target="_blank" rel="noopener"><img src="assets/fig-overview.webp" width="1987" height="1837" loading="lazy" alt="Overview figure. How each approach selects target poses, brick placement in the same scene, and placement rates for seven models."></a>
+      <figcaption>(a) How each approach selects target poses. (b) The same scene completed by Diffusion Policy and by Opus 5.6. (c) Results on the 10 scenes shared by all seven models.</figcaption>
+    </figure>
+</section>
+
+<section class="wide" id="benchmark">
+  <h2>The Masonry Dojo benchmark</h2>
+  <div class="text">
+    <p>The robot picks three bricks from a pallet and lays them inside chalk lines on the floor. The lines mark only the outline of the wall, so the robot has to work out where each brick belongs from the brick size and the 10 mm joint. The position and angle of the lines change in every scene.</p>
+    <p>A scene succeeds when all three brick centers are within 5 mm of their targets along both wall axes. Neither LLM received masonry demonstrations or target coordinates.</p>
+  </div>
+  <figure class="fig">
+      <a href="assets/fig-benchmark.webp" target="_blank" rel="noopener"><img src="assets/fig-benchmark.webp" width="1987" height="1787" loading="lazy" alt="Benchmark figure. Work area, camera positions, wall layouts, target dimensions and recorded camera images."></a>
+      <figcaption>(a) Work area. (b) Camera positions. (c) Wall layouts and target dimensions. (d) Images the model receives at the start of a scene.</figcaption>
+    </figure>
+</section>
+
+<section class="wide" id="results">
+  <h2>Results</h2>
+  <p class="key"><mark>Opus 5.6</mark> succeeded in all 20 main scenes. The five learned policies succeeded once in total.</p>
+  <div class="tbl" tabindex="0" role="region" aria-label="Main evaluation">
+    <table class="main-eval">
+      <caption>Main evaluation. Lifted, wall area and 5 mm columns are percentages of bricks or target slots. Fable 5.2 ran on the first 10 scenes.</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Scenes</th><th scope="col">Lifted</th><th scope="col">Wall area</th><th scope="col">Within 5 mm</th><th scope="col">Scene success</th></tr></thead>
+      <tbody>
+          <tr class="grp"><th scope="colgroup" colspan="6">Learned from 100 demonstrations</th></tr>
+          <tr><th scope="row">Diffusion Policy</th><td>20</td><td>100.0</td><td>83.3</td><td>25.0</td><td>1 / 20</td></tr>
+          <tr><th scope="row">X-VLA</th><td>20</td><td>100.0</td><td>73.3</td><td>5.0</td><td>0 / 20</td></tr>
+          <tr><th scope="row">ACT</th><td>20</td><td>73.3</td><td>30.0</td><td>0.0</td><td>0 / 20</td></tr>
+          <tr><th scope="row">SmolVLA</th><td>20</td><td>53.3</td><td>40.0</td><td>0.0</td><td>0 / 20</td></tr>
+          <tr><th scope="row">π0.5 (LoRA)</th><td>20</td><td>1.7</td><td>0.0</td><td>0.0</td><td>0 / 20</td></tr>
+          <tr class="grp mid"><th scope="colgroup" colspan="6">Direct LLM control, no masonry training</th></tr>
+          <tr class="best"><th scope="row">Claude Opus 5.6</th><td>20</td><td>100.0</td><td>100.0</td><td>100.0</td><td>20 / 20</td></tr>
+          <tr><th scope="row">Claude Fable 5.2</th><td>10</td><td>90.0</td><td>100.0</td><td>90.0</td><td>9 / 10</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Placement precision separated the models</h3>
+  <p class="text">Diffusion Policy and X-VLA lifted every brick, just as Opus 5.6 did. Most of those bricks still landed outside the tolerance. In the scene below, only the two LLMs filled all three slots within 5 mm.</p>
+  <figure class="fig">
+      <a href="assets/fig-same-scene.webp" target="_blank" rel="noopener"><img src="assets/fig-same-scene.webp" width="1987" height="1195" loading="lazy" alt="Final brick positions of seven models in the same scene."></a>
+      <figcaption>Brick positions for all seven models in the same scene. Dashed outlines mark the target slots.</figcaption>
+    </figure>
+
+  <h3>One failure in 100 scenes</h3>
+  <p class="text">We added 80 scenes to find where Opus 5.6 fails. It succeeded in 99 of 100 scenes (95% confidence interval 94.6 to 100.0%). In the only failure, a brick slipped during transport and fell out of easy reach.</p>
+  <div class="tbl" tabindex="0" role="region" aria-label="Extended evaluation">
+    <table>
+      <caption>Placement results for Opus 5.6 at 5 mm and 3 mm tolerances.</caption>
+      <thead><tr><th scope="col">Evaluation</th><th scope="col">Slots, 5 mm</th><th scope="col">Scenes, 5 mm</th><th scope="col">Slots, 3 mm</th><th scope="col">Scenes, 3 mm</th></tr></thead>
+      <tbody>
+          <tr><th scope="row">Main 20 scenes</th><td>60 / 60</td><td>20 / 20</td><td>57 / 60</td><td>18 / 20</td></tr>
+          <tr><th scope="row">Additional 80 scenes</th><td>239 / 240</td><td>79 / 80</td><td>236 / 240</td><td>76 / 80</td></tr>
+          <tr class="best"><th scope="row">All 100 scenes</th><td>299 / 300</td><td>99 / 100</td><td>293 / 300</td><td>94 / 100</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wide" id="localization">
+  <h2>How Opus 5.6 finds the chalk lines</h2>
+  <div class="text">
+    <p>Opus 5.6 moved the wrist camera to see where the chalk lines cross. It then estimated the camera parameters from six views and calculated the position of the wall on the floor. In this scene the target coordinates it requested were off by at most 0.53 mm, and all three bricks ended within 1 mm of their targets.</p>
+  </div>
+  <figure class="fig">
+      <a href="assets/fig-localization.webp" target="_blank" rel="noopener"><img src="assets/fig-localization.webp" width="1987" height="1769" loading="lazy" alt="Localization figure. Chalk-line intersections, camera calibration notes, and target and placement errors."></a>
+      <figcaption>(a) Chalk-line intersections in two views. (b) Notes written by the model and its estimates against simulator values. (c) Final layout and errors.</figcaption>
+    </figure>
+</section>
+
+<section class="wide" id="limitations">
+  <div class="text">
+    <h2>Limitations</h2>
+    <ul class="list">
+      <li>All experiments ran in simulation with three bricks and no mortar. Physical trials remain future work.</li>
+      <li>Opus 5.6 took a median of 11.5 minutes per scene, including inference, simulation and waiting during parallel runs.</li>
+      <li>The LLMs and the learned policies differed in instruction detail, feedback and computing resources, so the comparison does not isolate the effect of each.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wide" id="citation">
+  <div class="text">
+    <h2>Citation</h2>
+    <div class="bib">
+      <button type="button" data-done="Copied">Copy</button>
+      <pre>@unpublished{choi2026masonrydojo,
+  title  = {Masonry Dojo: Evaluating General-Purpose Large Language
+            Models for Precision Robotic Construction},
+  author = {Choi, Kichang},
+  year   = {2026},
+  note   = {Unpublished manuscript}
+}</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wide"><a href="https://choikichang.github.io/robotics/en/">MANTA Robotics</a>, <a href="https://choikichang.github.io/">Kichang Choi</a>, <a href="mailto:amki1027@yonsei.ac.kr">amki1027@yonsei.ac.kr</a></div>
+</footer>
+
+<script src="assets/page.js" defer></script>
+</body>
+</html>
