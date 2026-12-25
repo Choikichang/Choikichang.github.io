@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bricklaying from chalk lines | MANTA Robotics</title>
+<meta name="description" content="Claude Opus 5.6 controls a robot arm in simulation. It looks through the cameras, finds the chalk lines on the floor and lays three bricks along them.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bricklaying from chalk lines">
+<meta property="og:description" content="Claude Opus 5.6 controls a robot arm in simulation. It looks through the cameras, finds the chalk lines on the floor and lays three bricks along them.">
+<meta property="og:image" content="https://choikichang.github.io/bricklaying/assets/og.jpg">
+<meta property="og:url" content="https://choikichang.github.io/bricklaying/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://choikichang.github.io/bricklaying/">
+<link rel="alternate" hreflang="en" href="https://choikichang.github.io/bricklaying/">
+<link rel="alternate" hreflang="ko" href="https://choikichang.github.io/bricklaying/ko/">
+<link rel="icon" href="/robotics/assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/robotics/assets/site.css">
+<link rel="stylesheet" href="/bricklaying/assets/page.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="/robotics/en/" aria-label="MANTA Robotics home">
+      <svg class="brand__mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M20 3c-3 0-5 2-7 4C10 9 5 10 1 9c3 3 7 5 11 5 1 0 2 1 3 2l5 6 5-6c1-1 2-2 3-2 4 0 8-2 11-5-4 1-9 0-12-2-2-2-4-4-7-4z" fill="currentColor"/></svg>
+      <span>MANTA Robotics</span>
+      <span class="brand__sub">Research</span>
+    </a>
+    <a class="lang" href="/bricklaying/ko/" hreflang="ko" lang="ko">한국어</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="intro-sec" aria-labelledby="h">
+  <div class="wrap">
+    <div class="intro">
+      <h1 id="h">Bricklaying from chalk lines</h1>
+      <p class="lede">Claude Opus 5.6 controls a robot arm in simulation. It looks through the cameras, finds the chalk lines on the floor and lays three bricks along them.</p>
+    </div>
+  </div>
+  <div class="chalk is-snapped" aria-hidden="true"><span class="chalk__line"></span></div>
+  <div class="wrap">
+    <div class="demos">
+      <figure>
+        <video controls muted playsinline preload="none" width="1280" height="720" poster="/bricklaying/assets/poster-recovery.jpg" src="/bricklaying/assets/demo-recovery.mp4" aria-label="Picks up a brick it dropped"></video>
+        <figcaption>These are the four camera views from the simulation. Top left is the wrist camera. Top right and bottom left show the chalk lines. Bottom right shows the pallet. Playback is 2x simulation speed and leaves out the time the model spends thinking.</figcaption>
+      </figure>
+      <div class="demos__list">
+      <div class="demo">
+        <button class="demo__pick" type="button" aria-expanded="true" aria-controls="demo-recovery" data-src="/bricklaying/assets/demo-recovery.mp4" data-poster="/bricklaying/assets/poster-recovery.jpg">
+          <img src="/bricklaying/assets/poster-recovery.jpg" width="96" height="54" alt="">
+          <span><span class="demo__name">Picks up a brick it dropped</span><span class="demo__len">0:52</span></span>
+        </button>
+        <div class="demo__body" id="demo-recovery">
+          <p>One brick slips and lands on its side next to the pallet. The model lays the other two first, then comes back, turns the fallen brick flat and finishes the course.</p>
+          <ol class="cues">
+            <li><button type="button" data-t="0"><time>0:00</time><span>Looks at the chalk lines</span></button></li>
+            <li><button type="button" data-t="14"><time>0:14</time><span>Drops a brick</span></button></li>
+            <li><button type="button" data-t="20"><time>0:20</time><span>Lays the first brick</span></button></li>
+            <li><button type="button" data-t="28"><time>0:28</time><span>Lays the second brick</span></button></li>
+            <li><button type="button" data-t="32"><time>0:32</time><span>Returns to the fallen brick</span></button></li>
+            <li><button type="button" data-t="42"><time>0:42</time><span>Picks it up again</span></button></li>
+            <li><button type="button" data-t="49"><time>0:49</time><span>Lays the last brick</span></button></li>
+          </ol>
+        </div>
+      </div>
+      <div class="demo">
+        <button class="demo__pick" type="button" aria-expanded="false" aria-controls="demo-precise" data-src="/bricklaying/assets/demo-precise.mp4" data-poster="/bricklaying/assets/poster-precise.jpg">
+          <img src="/bricklaying/assets/poster-precise.jpg" width="96" height="54" alt="">
+          <span><span class="demo__name">Regrips until the hold is right</span><span class="demo__len">0:37</span></span>
+        </button>
+        <div class="demo__body" id="demo-precise" hidden>
+          <p>Strong sunlight and floor cracks sit next to the chalk lines. The model sets the first brick down and grips it again several times before it moves.</p>
+          <ol class="cues">
+            <li><button type="button" data-t="0"><time>0:00</time><span>Looks at the chalk lines</span></button></li>
+            <li><button type="button" data-t="7"><time>0:07</time><span>Regrips the first brick</span></button></li>
+            <li><button type="button" data-t="17"><time>0:17</time><span>Lays the first brick</span></button></li>
+            <li><button type="button" data-t="25"><time>0:25</time><span>Lays the second brick</span></button></li>
+            <li><button type="button" data-t="33"><time>0:33</time><span>Lays the third brick</span></button></li>
+          </ol>
+        </div>
+      </div>
+      <div class="demo">
+        <button class="demo__pick" type="button" aria-expanded="false" aria-controls="demo-fast" data-src="/bricklaying/assets/demo-fast.mp4" data-poster="/bricklaying/assets/poster-fast.jpg">
+          <img src="/bricklaying/assets/poster-fast.jpg" width="96" height="54" alt="">
+          <span><span class="demo__name">The quickest of the three</span><span class="demo__len">0:32</span></span>
+        </button>
+        <div class="demo__body" id="demo-fast" hidden>
+          <p>The model checks the chalk lines, then picks and places the three bricks one after another.</p>
+          <ol class="cues">
+            <li><button type="button" data-t="0"><time>0:00</time><span>Looks at the chalk lines</span></button></li>
+            <li><button type="button" data-t="11"><time>0:11</time><span>Lays the first brick</span></button></li>
+            <li><button type="button" data-t="19"><time>0:19</time><span>Lays the second brick</span></button></li>
+            <li><button type="button" data-t="28.5"><time>0:28</time><span>Lays the third brick</span></button></li>
+          </ol>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="why">
+  <div class="wrap grid">
+    <h2 id="why" class="sec__h">Why this is hard</h2>
+    <div class="sec__body">
+      <p>Bricklayers lay the first course along chalk lines, and every course above follows it. The lines mark only the outline of the wall. They do not say where each brick goes.</p>
+      <p>The robot has to find thin lines on a rough concrete floor and work out each position on its own. The floor, the light and the lines change from scene to scene. Bricks can also slip out of the gripper, and then it has to deal with that too.</p>
+      <p>MANTA Robotics builds robots for masonry inside apartment buildings.</p>
+      <p class="hero__actions"><a class="btn" href="/robotics/en/">Visit MANTA Robotics</a><a class="link" href="mailto:amki1027@yonsei.ac.kr">amki1027@yonsei.ac.kr</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>© 2026 MANTA Robotics</span>
+    <a href="/">Kichang Choi</a>
+  </div>
+</footer>
+
+<script src="/bricklaying/assets/page.js" defer></script>
+</body>
+</html>

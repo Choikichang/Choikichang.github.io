@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>먹선을 따라 벽돌을 놓는 로봇 | MANTA Robotics</title>
+<meta name="description" content="Claude Opus 5.6이 시뮬레이션 속 로봇 팔을 움직입니다. 카메라로 바닥의 먹선을 찾고, 그 선을 따라 벽돌 세 장을 놓습니다.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="먹선을 따라 벽돌을 놓는 로봇">
+<meta property="og:description" content="Claude Opus 5.6이 시뮬레이션 속 로봇 팔을 움직입니다. 카메라로 바닥의 먹선을 찾고, 그 선을 따라 벽돌 세 장을 놓습니다.">
+<meta property="og:image" content="https://choikichang.github.io/bricklaying/assets/og.jpg">
+<meta property="og:url" content="https://choikichang.github.io/bricklaying/ko/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://choikichang.github.io/bricklaying/ko/">
+<link rel="alternate" hreflang="en" href="https://choikichang.github.io/bricklaying/">
+<link rel="alternate" hreflang="ko" href="https://choikichang.github.io/bricklaying/ko/">
+<link rel="icon" href="/robotics/assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/robotics/assets/site.css">
+<link rel="stylesheet" href="/bricklaying/assets/page.css">
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="/robotics/" aria-label="MANTA Robotics 홈페이지">
+      <svg class="brand__mark" viewBox="0 0 40 24" aria-hidden="true"><path d="M20 3c-3 0-5 2-7 4C10 9 5 10 1 9c3 3 7 5 11 5 1 0 2 1 3 2l5 6 5-6c1-1 2-2 3-2 4 0 8-2 11-5-4 1-9 0-12-2-2-2-4-4-7-4z" fill="currentColor"/></svg>
+      <span>MANTA Robotics</span>
+      <span class="brand__sub">연구</span>
+    </a>
+    <a class="lang" href="/bricklaying/" hreflang="en" lang="en">EN</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="intro-sec" aria-labelledby="h">
+  <div class="wrap">
+    <div class="intro">
+      <h1 id="h">먹선을 따라 벽돌을 놓는 로봇</h1>
+      <p class="lede">Claude Opus 5.6이 시뮬레이션 속 로봇 팔을 움직입니다. 카메라로 바닥의 먹선을 찾고, 그 선을 따라 벽돌 세 장을 놓습니다.</p>
+    </div>
+  </div>
+  <div class="chalk is-snapped" aria-hidden="true"><span class="chalk__line"></span></div>
+  <div class="wrap">
+    <div class="demos">
+      <figure>
+        <video controls muted playsinline preload="none" width="1280" height="720" poster="/bricklaying/assets/poster-recovery.jpg" src="/bricklaying/assets/demo-recovery.mp4" aria-label="떨어뜨린 벽돌을 다시 주워 완성"></video>
+        <figcaption>시뮬레이션 속 카메라 네 대의 화면입니다. 왼쪽 위는 손목 카메라입니다. 오른쪽 위와 왼쪽 아래는 먹선을 비춥니다. 오른쪽 아래는 팔레트를 비춥니다. 시뮬레이션 시간의 2배속이며 모델이 생각하는 시간은 빠져 있습니다.</figcaption>
+      </figure>
+      <div class="demos__list">
+      <div class="demo">
+        <button class="demo__pick" type="button" aria-expanded="true" aria-controls="demo-recovery" data-src="/bricklaying/assets/demo-recovery.mp4" data-poster="/bricklaying/assets/poster-recovery.jpg">
+          <img src="/bricklaying/assets/poster-recovery.jpg" width="96" height="54" alt="">
+          <span><span class="demo__name">떨어뜨린 벽돌을 다시 주워 완성</span><span class="demo__len">0:52</span></span>
+        </button>
+        <div class="demo__body" id="demo-recovery">
+          <p>벽돌 하나가 미끄러져 팔레트 옆 바닥에 쓰러집니다. 모델은 남은 두 장을 먼저 놓습니다. 그다음 돌아와 쓰러진 벽돌을 눕히고 마지막 자리를 채웁니다.</p>
+          <ol class="cues">
+            <li><button type="button" data-t="0"><time>0:00</time><span>먹선 확인</span></button></li>
+            <li><button type="button" data-t="14"><time>0:14</time><span>벽돌을 떨어뜨림</span></button></li>
+            <li><button type="button" data-t="20"><time>0:20</time><span>첫 번째 벽돌</span></button></li>
+            <li><button type="button" data-t="28"><time>0:28</time><span>두 번째 벽돌</span></button></li>
+            <li><button type="button" data-t="32"><time>0:32</time><span>떨어진 벽돌로 돌아감</span></button></li>
+            <li><button type="button" data-t="42"><time>0:42</time><span>다시 집음</span></button></li>
+            <li><button type="button" data-t="49"><time>0:49</time><span>마지막 벽돌</span></button></li>
+          </ol>
+        </div>
+      </div>
+      <div class="demo">
+        <button class="demo__pick" type="button" aria-expanded="false" aria-controls="demo-precise" data-src="/bricklaying/assets/demo-precise.mp4" data-poster="/bricklaying/assets/poster-precise.jpg">
+          <img src="/bricklaying/assets/poster-precise.jpg" width="96" height="54" alt="">
+          <span><span class="demo__name">고쳐 잡으며 정밀하게 배치</span><span class="demo__len">0:37</span></span>
+        </button>
+        <div class="demo__body" id="demo-precise" hidden>
+          <p>강한 햇빛과 바닥 균열이 먹선과 겹쳐 보입니다. 모델은 첫 벽돌을 내려놓고 고쳐 잡기를 반복한 뒤에 옮깁니다.</p>
+          <ol class="cues">
+            <li><button type="button" data-t="0"><time>0:00</time><span>먹선 확인</span></button></li>
+            <li><button type="button" data-t="7"><time>0:07</time><span>첫 벽돌을 고쳐 잡음</span></button></li>
+            <li><button type="button" data-t="17"><time>0:17</time><span>첫 번째 벽돌</span></button></li>
+            <li><button type="button" data-t="25"><time>0:25</time><span>두 번째 벽돌</span></button></li>
+            <li><button type="button" data-t="33"><time>0:33</time><span>세 번째 벽돌</span></button></li>
+          </ol>
+        </div>
+      </div>
+      <div class="demo">
+        <button class="demo__pick" type="button" aria-expanded="false" aria-controls="demo-fast" data-src="/bricklaying/assets/demo-fast.mp4" data-poster="/bricklaying/assets/poster-fast.jpg">
+          <img src="/bricklaying/assets/poster-fast.jpg" width="96" height="54" alt="">
+          <span><span class="demo__name">가장 빠르게 세 장 배치</span><span class="demo__len">0:32</span></span>
+        </button>
+        <div class="demo__body" id="demo-fast" hidden>
+          <p>먹선을 확인한 뒤 벽돌 세 장을 차례로 집어 놓습니다.</p>
+          <ol class="cues">
+            <li><button type="button" data-t="0"><time>0:00</time><span>먹선 확인</span></button></li>
+            <li><button type="button" data-t="11"><time>0:11</time><span>첫 번째 벽돌</span></button></li>
+            <li><button type="button" data-t="19"><time>0:19</time><span>두 번째 벽돌</span></button></li>
+            <li><button type="button" data-t="28.5"><time>0:28</time><span>세 번째 벽돌</span></button></li>
+          </ol>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="why">
+  <div class="wrap grid">
+    <h2 id="why" class="sec__h">왜 어려운 작업인가</h2>
+    <div class="sec__body">
+      <p>조적공은 바닥의 먹선을 따라 첫 단을 놓습니다. 그 위의 모든 단이 첫 단을 따라갑니다. 먹선은 벽의 윤곽만 알려 줍니다. 벽돌 하나하나의 자리는 표시되어 있지 않습니다.</p>
+      <p>로봇은 거친 콘크리트 바닥에서 가는 선을 찾고 벽돌의 자리를 스스로 정해야 합니다. 바닥과 조명, 먹선의 위치는 장면마다 다릅니다. 옮기다가 벽돌이 미끄러지기도 합니다. 그때는 그 상황까지 수습해야 합니다.</p>
+      <p>MANTA Robotics는 아파트 실내 조적을 위한 로봇을 만듭니다.</p>
+      <p class="hero__actions"><a class="btn" href="/robotics/">MANTA Robotics 홈페이지</a><a class="link" href="mailto:amki1027@yonsei.ac.kr">amki1027@yonsei.ac.kr</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>© 2026 MANTA Robotics</span>
+    <a href="/ko/">Kichang Choi</a>
+  </div>
+</footer>
+
+<script src="/bricklaying/assets/page.js" defer></script>
+</body>
+</html>

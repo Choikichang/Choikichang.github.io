@@ -18,6 +18,16 @@ author_profile: true
   <a href="/robotics/en/" style="display: inline-block; padding: 9px 18px; background: #1c2a3a; color: #dcddd8; text-decoration: none; border-radius: 2px;">Visit MANTA Robotics</a>
 </div>
 
+## Bricklaying from Chalk Lines · Robot Demo
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; padding: 18px 20px; border: 1px solid #c6c8c2; border-left: 4px solid #2457c9; background: #ecece8; margin-bottom: 20px; color: #1c2a3a;">
+  <a href="/bricklaying/" style="flex: 0 1 260px;"><img src="/bricklaying/assets/card.jpg" alt="Robot arm placing three bricks in a row" style="width: 100%; display: block;"></a>
+  <div style="flex: 1 1 280px;">
+    <p style="margin: 0 0 12px;">Claude Opus 5.6 controls a robot arm in simulation and lays three bricks along the chalk lines on the floor. When it drops a brick, it picks it up and finishes the course.</p>
+    <a href="/bricklaying/" style="display: inline-block; padding: 9px 18px; background: #1c2a3a; color: #dcddd8; text-decoration: none; border-radius: 2px;">Watch the videos</a>
+  </div>
+</div>
+
 ## Autonomous Evolutionary AI-Based Smart Sensing Platform for Levee Failures (MANTA)
 
 <div style="padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; margin-bottom: 20px; color: white;">

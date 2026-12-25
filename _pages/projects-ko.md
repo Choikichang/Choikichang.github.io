@@ -19,6 +19,16 @@ lang: ko
   <a href="/robotics/" style="display: inline-block; padding: 9px 18px; background: #1c2a3a; color: #dcddd8; text-decoration: none; border-radius: 2px;">MANTA Robotics 홈페이지</a>
 </div>
 
+## 먹선을 따라 벽돌을 놓는 로봇 · 시연 영상
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; padding: 18px 20px; border: 1px solid #c6c8c2; border-left: 4px solid #2457c9; background: #ecece8; margin-bottom: 20px; color: #1c2a3a;">
+  <a href="/bricklaying/ko/" style="flex: 0 1 260px;"><img src="/bricklaying/assets/card.jpg" alt="벽돌 세 장을 한 줄로 놓은 로봇 팔" style="width: 100%; display: block;"></a>
+  <div style="flex: 1 1 280px;">
+    <p style="margin: 0 0 12px;">Claude Opus 5.6이 시뮬레이션 속 로봇 팔을 움직여 바닥의 먹선을 따라 벽돌 세 장을 놓습니다. 떨어뜨린 벽돌도 다시 주워 마저 놓습니다.</p>
+    <a href="/bricklaying/ko/" style="display: inline-block; padding: 9px 18px; background: #1c2a3a; color: #dcddd8; text-decoration: none; border-radius: 2px;">영상 보기</a>
+  </div>
+</div>
+
 ## 제방 붕괴 조기 감지를 위한 자율 진화형 AI 기반 스마트 센싱 플랫폼 (MANTA)
 
 <div style="padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; margin-bottom: 20px; color: white;">
