@@ -16,7 +16,7 @@ img, video { display: block; width: 100%; height: auto; }
 .logo { display: inline-flex; align-items: center; gap: 11px; color: #1c2a3a; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
 .logo svg { width: 42px; height: 25px; }
 .logo:hover { text-decoration: none; opacity: .75; }
-h1 { max-width: 1040px; margin: 30px auto 0; font-size: clamp(28px, 4.2vw, 45px); line-height: 1.18; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+h1 { max-width: 1040px; margin: 30px auto 0; font-size: clamp(26px, 3.7vw, 40px); line-height: 1.18; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
 .authors { margin: 24px 0 0; font-size: 20px; font-weight: 500; }
 .affil { margin: 2px 0 0; color: var(--soft); }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
@@ -76,3 +76,4 @@ thead th { border-bottom: 1px solid #222; font-weight: 600; font-size: 15px; ver
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .tr { font-size: 15px; color: var(--soft); }
+.corr { margin: 2px 0 0; font-size: 15px; color: var(--soft); }

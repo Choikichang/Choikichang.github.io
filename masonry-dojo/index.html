@@ -6,7 +6,7 @@
 <title>Masonry Dojo</title>
 <meta name="description" content="Claude Opus 5.6 laid three bricks along chalk lines within 5 mm in all 20 main scenes, without masonry demonstrations or fine-tuning.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Masonry Dojo: Evaluating General-Purpose Large Language Models for Precision Robotic Construction">
+<meta property="og:title" content="Masonry Dojo: Evaluating General-Purpose Large Language Models as Robot Policies for Precision Tasks in Construction">
 <meta property="og:description" content="Claude Opus 5.6 laid three bricks along chalk lines within 5 mm in all 20 main scenes, without masonry demonstrations or fine-tuning.">
 <meta property="og:image" content="https://choikichang.github.io/masonry-dojo/assets/og.jpg">
 <meta property="og:url" content="https://choikichang.github.io/masonry-dojo/">
@@ -28,9 +28,10 @@
     MANTA Robotics
   </a>
   <a class="lang" href="ko/index.html" hreflang="ko" lang="ko">한국어</a>
-  <h1 lang="en">Masonry Dojo:<br>Evaluating General‑Purpose Large Language Models for Precision Robotic Construction</h1>
-  <p class="authors">Kichang Choi</p>
-  <p class="affil">Smart Infrastructure Laboratory, Yonsei University</p>
+  <h1 lang="en">Masonry Dojo:<br>Evaluating General‑Purpose Large Language Models as Robot Policies for Precision Tasks in Construction</h1>
+  <p class="authors">Kichang Choi, Hongjo Kim*</p>
+  <p class="affil">Department of Civil and Environmental Engineering, Yonsei University</p>
+  <p class="corr">* Corresponding author</p>
   <ul class="links">
     <li><span>Paper (coming soon)</span></li>
     <li><a href="#videos">Videos</a></li>
@@ -50,7 +51,7 @@
 <section class="wide" id="abstract">
   <div class="text">
     <h2>Abstract</h2>
-    <p>Robots could improve productivity in the construction industry by automating repetitive tasks requiring precision. However, adapting a manipulation policy to a new task can require additional demonstrations, and placement errors may still exceed tolerances. This paper examines whether general-purpose large language models (LLMs) can achieve millimeter-scale placement precision without task-specific fine-tuning. The Masonry Dojo benchmark simulates how bricklayers lay the first course along chalk lines. Without masonry demonstrations, two LLMs selected actions from observations and a fixed instruction. Five policies learned from 100 expert demonstrations generated using ground-truth coordinates. Claude Opus 5.6 placed all three brick centers within 5 mm of their targets along both wall axes in all 20 main scenes. The best-performing learned policy, Diffusion Policy, succeeded only once. Opus 5.6 met the 5 mm center spacing tolerance for all 40 adjacent pairs. These findings suggest that LLMs could broaden the use of robots in precision construction tasks.</p>
+    <p>Robots could improve productivity in the construction industry by automating repetitive tasks requiring precision. Robots use manipulation policies to select actions from observations. New tasks can require additional demonstrations, and placement errors may still exceed tolerances. This paper evaluates millimeter-scale placement by general-purpose large language models (LLMs) without task-specific fine-tuning. The Masonry Dojo benchmark simulates how bricklayers lay the first course along chalk lines. Without masonry demonstrations, two LLMs selected actions from observations and a fixed instruction. Five policies learned from 100 expert demonstrations generated using ground-truth coordinates. Claude Opus 5.6 placed all three brick centers within 5 mm of their targets along both wall axes in all 20 main scenes. The best-performing learned policy, Diffusion Policy, succeeded only once. Opus 5.6 met the 5 mm center spacing tolerance for all 40 adjacent pairs. These findings suggest that LLMs could broaden the use of robots in precision construction tasks.</p>
 
   </div>
 </section>
@@ -72,8 +73,8 @@
     <p>A learned policy needs demonstrations of the task. A general-purpose LLM can read an instruction, look at the images and choose the next gripper pose with its weights unchanged. We compare the two approaches on a construction task where a few millimeters decide success.</p>
   </div>
   <figure class="fig">
-      <a href="assets/fig-overview.webp" target="_blank" rel="noopener"><img src="assets/fig-overview.webp" width="1987" height="1837" loading="lazy" alt="Overview figure. How each approach selects target poses, brick placement in the same scene, and placement rates for seven models."></a>
-      <figcaption>(a) How each approach selects target poses. (b) The same scene completed by Diffusion Policy and by Opus 5.6. (c) Results on the 10 scenes shared by all seven models.</figcaption>
+      <a href="assets/fig-overview.webp" target="_blank" rel="noopener"><img src="assets/fig-overview.webp" width="1987" height="1837" loading="lazy" alt="Overview figure. How each approach selects target poses, brick placement in the same scene, and placement results for seven models."></a>
+      <figcaption>(a) How each approach selects target poses. (b) The same scene completed by Diffusion Policy and by Opus 5.6. (c) Slots within 5 mm and successful scenes on the 10 scenes shared by all seven models.</figcaption>
     </figure>
 </section>
 
@@ -119,6 +120,7 @@
 
   <h3>One failure in 100 scenes</h3>
   <p class="text">We added 80 scenes to find where Opus 5.6 fails. It succeeded in 99 of 100 scenes (95% confidence interval 94.6 to 100.0%). In the only failure, a brick slipped during transport and fell out of easy reach.</p>
+  <p class="text">Opus 5.6 also recovered bricks that slipped out of the gripper during descent. In one scene it raised the gripper, checked where the fallen brick had landed, picked it up again and placed it with an error of 0.44 mm. No one had shown it how to recover a dropped brick.</p>
   <div class="tbl" tabindex="0" role="region" aria-label="Extended evaluation">
     <table>
       <caption>Placement results for Opus 5.6 at 5 mm and 3 mm tolerances.</caption>
@@ -161,8 +163,8 @@
       <button type="button" data-done="Copied">Copy</button>
       <pre>@unpublished{choi2026masonrydojo,
   title  = {Masonry Dojo: Evaluating General-Purpose Large Language
-            Models for Precision Robotic Construction},
-  author = {Choi, Kichang},
+            Models as Robot Policies for Precision Tasks in Construction},
+  author = {Choi, Kichang and Kim, Hongjo},
   year   = {2026},
   note   = {Unpublished manuscript}
 }</pre>

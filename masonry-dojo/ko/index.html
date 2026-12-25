@@ -6,7 +6,7 @@
 <title>Masonry Dojo</title>
 <meta name="description" content="Claude Opus 5.6이 조적 시연이나 추가 학습 없이 주 평가 20개 장면 모두에서 벽돌 세 장을 5mm 안에 놓았습니다.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Masonry Dojo: Evaluating General-Purpose Large Language Models for Precision Robotic Construction">
+<meta property="og:title" content="Masonry Dojo: Evaluating General-Purpose Large Language Models as Robot Policies for Precision Tasks in Construction">
 <meta property="og:description" content="Claude Opus 5.6이 조적 시연이나 추가 학습 없이 주 평가 20개 장면 모두에서 벽돌 세 장을 5mm 안에 놓았습니다.">
 <meta property="og:image" content="https://choikichang.github.io/masonry-dojo/assets/og.jpg">
 <meta property="og:url" content="https://choikichang.github.io/masonry-dojo/ko/">
@@ -28,9 +28,10 @@
     MANTA Robotics
   </a>
   <a class="lang" href="../index.html" hreflang="en" lang="en">English</a>
-  <h1 lang="en">Masonry Dojo:<br>Evaluating General‑Purpose Large Language Models for Precision Robotic Construction</h1>
-  <p class="authors">최기창</p>
-  <p class="affil">연세대학교 Smart Infrastructure Laboratory</p>
+  <h1 lang="en">Masonry Dojo:<br>Evaluating General‑Purpose Large Language Models as Robot Policies for Precision Tasks in Construction</h1>
+  <p class="authors">최기창, 김홍조*</p>
+  <p class="affil">연세대학교 건설환경공학과</p>
+  <p class="corr">* 교신저자</p>
   <ul class="links">
     <li><span>논문 (공개 예정)</span></li>
     <li><a href="#videos">영상</a></li>
@@ -50,7 +51,7 @@
 <section class="wide" id="abstract">
   <div class="text">
     <h2>초록</h2>
-    <p>로봇은 정밀도가 필요한 반복 작업을 자동화해 건설업의 생산성을 높일 수 있다. 그러나 조작 정책을 새 작업에 맞추려면 시연이 더 필요할 수 있고, 그렇게 해도 배치 오차가 허용 범위를 넘을 수 있다. 이 논문은 범용 대규모 언어모델(LLM)이 작업별 추가 학습 없이 밀리미터 수준의 배치 정밀도를 낼 수 있는지 살펴본다. Masonry Dojo 벤치마크는 조적공이 먹선을 따라 첫 단을 놓는 과정을 시뮬레이션한다. 두 LLM은 조적 시연 없이 관측과 고정된 지시문만으로 동작을 선택했다. 비교 대상인 다섯 정책은 정답 좌표로 만든 전문가 시연 100개로 학습했다. Claude Opus 5.6은 주 평가 20개 장면 모두에서 세 벽돌의 중심을 벽의 두 축 방향으로 목표에서 5mm 안에 놓았다. 학습 정책 중 가장 성능이 좋은 Diffusion Policy는 한 번만 성공했다. Opus 5.6은 인접한 벽돌 40쌍 모두에서 중심 간격 허용 오차 5mm를 만족했다. 이 결과는 LLM이 정밀 건설 작업에서 로봇의 활용 범위를 넓힐 수 있음을 시사한다.</p>
+    <p>로봇은 정밀도가 필요한 반복 작업을 자동화해 건설업의 생산성을 높일 수 있다. 로봇은 조작 정책으로 관측에 맞는 동작을 선택한다. 새 작업에는 시연이 더 필요할 수 있고, 배치 오차가 여전히 허용 범위를 넘을 수 있다. 이 논문은 범용 대규모 언어모델(LLM)이 작업별 추가 학습 없이 수행하는 밀리미터 수준의 배치를 평가한다. Masonry Dojo 벤치마크는 조적공이 먹선을 따라 첫 단을 놓는 과정을 시뮬레이션한다. 두 LLM은 조적 시연 없이 관측과 고정된 지시문만으로 동작을 선택했다. 비교 대상인 다섯 정책은 정답 좌표로 만든 전문가 시연 100개로 학습했다. Claude Opus 5.6은 주 평가 20개 장면 모두에서 세 벽돌의 중심을 벽의 두 축 방향으로 목표에서 5mm 안에 놓았다. 학습 정책 중 가장 성능이 좋은 Diffusion Policy는 한 번만 성공했다. Opus 5.6은 인접한 벽돌 40쌍 모두에서 중심 간격 허용 오차 5mm를 만족했다. 이 결과는 LLM이 정밀 건설 작업에서 로봇의 활용 범위를 넓힐 수 있음을 시사한다.</p>
     <p class="tr">논문의 영문 초록을 옮긴 글입니다.</p>
   </div>
 </section>
@@ -73,7 +74,7 @@
   </div>
   <figure class="fig">
       <a href="../assets/fig-overview.webp" target="_blank" rel="noopener"><img src="../assets/fig-overview.webp" width="1987" height="1837" loading="lazy" alt="개요 그림. 두 방식의 목표 자세 선택 과정, 같은 장면의 배치 결과, 일곱 모델의 배치 성공률."></a>
-      <figcaption>(a) 두 방식이 목표 자세를 고르는 과정. (b) 같은 장면에서 Diffusion Policy와 Opus 5.6이 놓은 결과. (c) 일곱 모델이 공통으로 수행한 10개 장면의 결과.</figcaption>
+      <figcaption>(a) 두 방식이 목표 자세를 고르는 과정. (b) 같은 장면에서 Diffusion Policy와 Opus 5.6이 놓은 결과. (c) 일곱 모델이 공통으로 수행한 10개 장면에서 5mm 안에 든 자리와 성공한 장면.</figcaption>
     </figure>
 </section>
 
@@ -119,6 +120,7 @@
 
   <h3>100개 장면에서 실패는 한 번</h3>
   <p class="text">Opus 5.6이 어디서 실패하는지 찾으려고 80개 장면을 더했습니다. 100개 중 99개에 성공했습니다(95% 신뢰구간 94.6~100.0%). 유일한 실패는 옮기던 벽돌이 미끄러져 팔이 닿기 어려운 곳에 떨어진 경우입니다.</p>
+  <p class="text">Opus 5.6은 내려놓는 중에 미끄러진 벽돌도 다시 주워 놓았습니다. 한 장면에서는 그리퍼를 들어 떨어진 벽돌의 위치와 방향을 확인하고, 다시 집어 0.44mm 오차로 놓았습니다. 떨어진 벽돌을 줍는 시연은 받은 적이 없습니다.</p>
   <div class="tbl" tabindex="0" role="region" aria-label="확장 평가">
     <table>
       <caption>허용 오차 5mm와 3mm에서 Opus 5.6의 배치 결과.</caption>
@@ -161,8 +163,8 @@
       <button type="button" data-done="복사됨">복사</button>
       <pre>@unpublished{choi2026masonrydojo,
   title  = {Masonry Dojo: Evaluating General-Purpose Large Language
-            Models for Precision Robotic Construction},
-  author = {Choi, Kichang},
+            Models as Robot Policies for Precision Tasks in Construction},
+  author = {Choi, Kichang and Kim, Hongjo},
   year   = {2026},
   note   = {Unpublished manuscript}
 }</pre>
