@@ -1,0 +1,103 @@
+# Cards on /projects/ and /ko/projects/. Every card has the same fields.
+# image and details are optional.
+
+current:
+  - title: { en: "MANTA Robotics", ko: "MANTA Robotics" }
+    meta: { en: "Construction robotics startup", ko: "건설 로봇 창업" }
+    image: /images/cards/manta-robotics.jpg
+    text:
+      en: "A Yonsei lab startup building a mobile robot for interior masonry in apartment construction. It reads the chalk lines on the slab and lays blocks with policies learned from human demonstration. The target placement error is 2 mm."
+      ko: "아파트 실내 조적을 무인화하는 이동형 로봇을 만드는 연세대학교 실험실 창업팀입니다. 바닥의 먹선을 읽고, 사람의 시연으로 배운 정책으로 블록을 놓습니다. 목표 배치 오차는 2mm입니다."
+    url: { en: /robotics/en/, ko: /robotics/ }
+    label: { en: "Visit the website", ko: "홈페이지 보기" }
+
+  - title: { en: "Masonry Dojo", ko: "Masonry Dojo" }
+    meta: { en: "Bricklaying with a language model, 2026", ko: "언어모델로 제어하는 정밀 조적, 2026" }
+    image: /images/cards/masonry-dojo.jpg
+    text:
+      en: "Claude Opus 5.6 controlled a simulated robot arm and laid bricks along chalk lines without masonry demonstrations. It placed all three bricks within 5 mm in 99 of 100 scenes."
+      ko: "Claude Opus 5.6이 시뮬레이션 속 로봇 팔을 움직여 먹선을 따라 벽돌을 놓았습니다. 조적 시연 없이도 100개 장면 중 99개에서 벽돌 세 장을 모두 5mm 안에 놓았습니다."
+    url: { en: /masonry-dojo/, ko: /masonry-dojo/ko/ }
+    label: { en: "See videos and results", ko: "영상과 결과 보기" }
+
+  - title: { en: "MANTA Water-Level Forecasting", ko: "MANTA 수위 예측" }
+    meta: { en: "Smart sensing platform for levee failures, 2024 to present", ko: "제방 붕괴 조기 감지 스마트 센싱 플랫폼, 2024년부터" }
+    image: /images/cards/manta-water.jpg
+    text:
+      en: "An AI system for early detection of levee failures. It forecasts water levels across South Korea every day and stays accurate even where past data is limited."
+      ko: "제방 붕괴를 일찍 감지하기 위한 AI 시스템입니다. 대한민국 전국의 수위를 매일 예측합니다. 과거 데이터가 적은 지역에서도 정확하게 작동하는 모델을 개발하고 있습니다."
+    url: { en: "https://sil.manta-pado.store/", ko: "https://sil.manta-pado.store/" }
+    label: { en: "Open the live system", ko: "실시간 시스템 보기" }
+    details:
+      en:
+        - ["Real-time monitoring", "Interactive map displaying water level predictions across multiple monitoring stations nationwide"]
+        - ["Alert system", "Color-coded warning levels. Safe is under 1 m of change and Warning is 1 m or more"]
+        - ["Analytics dashboard", "Detailed forecasting data and trend analysis for each monitoring point"]
+        - ["Daily predictions", "Continuous 24/7 operation with regular model updates"]
+        - ["MANTA model", "Designed and implemented the MANTA (Multivariate Attention Network) model for short-term water level forecasting"]
+        - ["Heterogeneous data", "Developed techniques to address non-uniform data distribution across different river monitoring stations"]
+        - ["Performance", "Less than 5 cm error for 1-hour ahead forecasts during rainfall events"]
+        - ["Early warning", "Integrated forecasting models with alert systems for proactive flood management"]
+      ko:
+        - ["실시간 모니터링", "전국 다수의 관측소에서 수위 예측 정보를 표시하는 인터랙티브 지도"]
+        - ["경보 시스템", "색상으로 구분한 경고 수준. 1m 미만 변화는 안전, 1m 이상 변화는 경고"]
+        - ["분석 대시보드", "각 관측 지점별 상세 예측 데이터 및 추세 분석"]
+        - ["일일 예측", "정기적인 모델 업데이트와 함께 24시간 연속 운영"]
+        - ["MANTA 모델", "단기 수위 예측을 위한 MANTA(Multivariate Attention Network) 모델 설계 및 구현"]
+        - ["이질적 데이터 처리", "서로 다른 하천 관측소 간의 불균등한 데이터 분포 문제를 해결하는 기법 개발"]
+        - ["성능", "강우 이벤트 발생 시 1시간 선행 예측에서 5cm 미만의 오차 달성"]
+        - ["조기 경보 통합", "예측 모델을 경보 시스템과 연동하여 선제적 홍수 관리 지원"]
+
+other:
+  - title: { en: "Construct-RAG", ko: "Construct-RAG" }
+    meta: { en: "Retrieval-augmented LLM for construction documents, 2024", ko: "건설 도메인 특화 RAG 시스템, 2024" }
+    image: /images/cards/construct-rag.jpg
+    text:
+      en: "A Retrieval-Augmented Generation (RAG) system specialized for the construction industry. It answers construction-specific technical queries with high accuracy."
+      ko: "건설 산업에 특화된 Retrieval-Augmented Generation (RAG) 시스템입니다. 건설 분야의 전문적인 기술 질의에 높은 정확도로 답변합니다."
+    details:
+      en:
+        - ["Dataset creation", "Generated comprehensive training datasets utilizing construction specifications and technical documents"]
+        - ["Embedding model fine-tuning", "Modified loss functions and optimized learning methods to better capture technical relationships in construction documents"]
+        - ["Benchmarking", "Achieved performance exceeding OpenAI's commercial text-embedding-3-large model"]
+        - ["System integration", "Integrated the fine-tuned embedding model into a complete RAG system with vector database storage"]
+      ko:
+        - ["데이터셋 생성 및 전처리", "건설 시방서와 기술 문서를 활용하여 포괄적인 학습 데이터셋 생성"]
+        - ["Embedding Model Fine-tuning", "건설 문서의 기술적 관계를 더 잘 포착하도록 손실 함수 수정 및 학습 방법 최적화"]
+        - ["성능 벤치마킹", "OpenAI의 상용 text-embedding-3-large 모델을 능가하는 성능 달성"]
+        - ["시스템 통합", "Fine-tuning된 Embedding Model을 Vector Database와 함께 완전한 RAG 시스템으로 구축"]
+
+  - title: { en: "Concrete Slump Prediction", ko: "콘크리트 슬럼프 예측" }
+    meta: { en: "Framework for Eugene batching plants, 2023 to present", ko: "유진 레미콘 공장 적용 프레임워크, 2023년부터" }
+    image: /images/cards/slump.jpg
+    text:
+      en: "A framework that monitors and predicts the quality of concrete produced in factories. Slump is a critical indicator of workability and quality, and the system analyzes it in real time."
+      ko: "레미콘 공장에서 생산되는 콘크리트의 품질을 자동으로 모니터링하고 예측하는 프레임워크입니다. 작업성과 품질을 나타내는 핵심 지표인 슬럼프 값을 실시간으로 분석합니다."
+    details:
+      en:
+        - ["Optical flow data acquisition", "Developed a program that automatically saves footage only when concrete enters the camera frame in a factory environment"]
+        - ["User-friendly interface", "Created a GUI application using PyQt and Docker that can be easily used by non-experts"]
+        - ["Deep learning model", "Trained and optimized CNN models for visual recognition of concrete properties"]
+        - ["Deployment", "Successfully deployed the system in operational concrete batching plants"]
+      ko:
+        - ["Optical Flow 기반 데이터 수집", "공장 환경에서 콘크리트가 카메라 프레임에 진입할 때만 자동으로 영상을 저장하는 프로그램 개발"]
+        - ["사용자 친화적 인터페이스", "비전문가도 쉽게 사용할 수 있도록 PyQt와 Docker를 활용한 GUI 애플리케이션 제작"]
+        - ["딥러닝 모델 구현", "콘크리트 특성을 시각적으로 인식하기 위한 CNN 모델 학습 및 최적화"]
+        - ["실제 환경 배포", "운영 중인 레미콘 배칭 플랜트에 시스템 성공적으로 배포"]
+
+  - title: { en: "Robotic Vane Testing", ko: "로봇 Vane Testing 자동화" }
+    meta: { en: "Rheology of construction materials with an ABB robot, 2023", ko: "ABB 로봇을 활용한 건설 재료 유변학 측정, 2023" }
+    text:
+      en: "An ABB robot runs vane tests for precise rheological measurements of construction materials. The system combines computer vision and robotics to identify testing points and execute controlled rotational movements."
+      ko: "ABB 로봇으로 건설 재료의 유변학적 특성을 정밀하게 측정하는 시스템입니다. Computer Vision과 로봇 공학을 결합하여 테스트 지점을 식별하고 제어된 회전 동작을 수행합니다."
+    details:
+      en:
+        - ["Computer vision", "Implemented end-effector camera and depth sensor systems to detect materials and testing points autonomously"]
+        - ["Robot programming", "Developed code for the ABB robot to perform precise, consistent rotational movements required for vane testing"]
+        - ["Rheological measurement", "Created a system that maintains constant rotation speed for accurate determination of material properties"]
+        - ["Automation workflow", "Designed the end-to-end process from material detection to data collection and analysis"]
+      ko:
+        - ["Computer Vision 통합", "End-effector 카메라와 Depth Sensor 시스템을 구현하여 재료와 테스트 지점을 자율적으로 감지"]
+        - ["로봇 프로그래밍", "Vane Testing에 필요한 정밀하고 일관된 회전 동작을 수행하도록 ABB 로봇 코드 개발"]
+        - ["유변학적 측정", "재료 특성의 정확한 결정을 위해 일정한 회전 속도를 유지하는 시스템 구축"]
+        - ["자동화 워크플로우", "재료 감지부터 데이터 수집 및 분석까지 전체 프로세스 설계"]

@@ -1,0 +1,26 @@
+{%- comment -%} Uniform cards. Usage: include cards.html items=site.data.projects.current {%- endcomment -%}
+{%- assign l = page.lang | default: "en" -%}
+<div class="cards" lang="{{ l }}">
+{%- for c in include.items -%}
+{%- assign title = c.title[l] | default: c.title.en -%}
+{%- assign meta = c.meta[l] | default: c.meta.en -%}
+{%- assign url = c.url[l] | default: c.url.en -%}
+{%- assign url2 = c.url2[l] | default: c.url2.en -%}
+<article class="card{% unless c.image %} card--plain{% endunless %}">
+{%- if c.image -%}<img class="card__img" src="{{ c.image }}" width="720" height="450" alt="" loading="lazy">{%- endif -%}
+<div class="card__body">
+<h3 class="card__title">{% if url %}<a href="{{ url }}"{% if url contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ title }}</a>{% else %}{{ title }}{% endif %}</h3>
+{%- if c.authors -%}<p class="card__authors">{{ c.authors }}</p>{%- endif -%}
+<p class="card__meta">{{ meta }}</p>
+{%- if c.text -%}<p class="card__text">{{ c.text[l] | default: c.text.en }}</p>{%- endif -%}
+{%- if url -%}<p class="card__links"><a href="{{ url }}"{% if url contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ c.label[l] | default: c.label.en }}</a>{% if url2 %}<a href="{{ url2 }}"{% if url2 contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ c.label2[l] | default: c.label2.en }}</a>{% endif %}</p>{%- endif -%}
+{%- if c.details -%}
+{%- assign details = c.details[l] | default: c.details.en -%}
+<details class="card__more"><summary>{% if l == "ko" %}세부 내용{% else %}Details{% endif %}</summary><ul>
+{%- for d in details -%}<li><strong>{{ d[0] }}</strong> {{ d[1] }}</li>{%- endfor -%}
+</ul></details>
+{%- endif -%}
+</div>
+</article>
+{%- endfor -%}
+</div>

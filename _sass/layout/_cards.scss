@@ -1,0 +1,91 @@
+/* ==========================================================================
+   CARDS (projects, publications)
+   ========================================================================== */
+
+.cards {
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-line: rgba(28, 42, 58, 0.14);
+  --card-ink: #1c2a3a;
+  --card-soft: #51606f;
+  --card-link: #1d4fb8;
+  display: grid;
+  gap: 16px;
+  margin: 0 0 2.5em;
+}
+
+html[data-theme="dark"] .cards {
+  --card-bg: #2b3036;
+  --card-line: rgba(255, 255, 255, 0.14);
+  --card-ink: #f1f4f7;
+  --card-soft: #b4bec9;
+  --card-link: #8fb6ff;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  background: var(--card-bg);
+  border: 1px solid var(--card-line);
+  border-radius: 8px;
+  overflow: hidden;
+  color: var(--card-ink);
+}
+
+.card--plain { grid-template-columns: minmax(0, 1fr); }
+
+.card__img {
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  object-fit: cover;
+}
+
+/* keep the picture from stretching when the details are open */
+.card:has(details[open]) .card__img { max-height: 210px; }
+
+.card__body { padding: 18px 22px 20px; }
+
+.archive .card__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.12em;
+  line-height: 1.35;
+  color: var(--card-ink);
+
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.card__body p { margin: 0; line-height: 1.6; }
+.card__body .card__authors { margin-top: 6px; font-size: 0.86em; }
+.card__body .card__meta { margin-top: 3px; font-size: 0.86em; color: var(--card-soft); }
+.card__body .card__text { margin-top: 10px; font-size: 0.94em; }
+
+.card__body .card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 12px;
+  font-size: 0.94em;
+  font-weight: bold;
+
+  a, a:visited { color: var(--card-link); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+}
+
+.card__more {
+  margin-top: 12px;
+  font-size: 0.9em;
+
+  summary { cursor: pointer; color: var(--card-soft); }
+  ul { margin: 8px 0 0; padding-left: 1.1em; }
+  li { margin: 0 0 6px; font-size: 1em; line-height: 1.55; }
+}
+
+.cards:lang(ko) { word-break: keep-all; }
+
+@media (max-width: 700px) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .card__img, .card:has(details[open]) .card__img { height: auto; max-height: none; aspect-ratio: 16 / 9; }
+}

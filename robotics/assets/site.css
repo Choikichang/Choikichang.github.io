@@ -90,6 +90,8 @@ html[lang="en"] body { word-break: normal; }
 .lede { max-width: 33em; margin: 28px 0 0; font-size: clamp(17px, 1.6vw, 19px); color: var(--ink-soft); }
 .hero__actions { display: flex; align-items: center; gap: 24px; margin: 32px 0 0; }
 
+.hero__note { margin: 14px 0 0; font-size: 15px; color: var(--ink-soft); }
+
 .elevation { margin: clamp(40px, 6vw, 72px) 0 0; }
 .elevation .chalk { margin-top: -1px; }
 .elevation__band { background: var(--studio); }
@@ -193,6 +195,7 @@ figcaption { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-t
 .key--drift::before { border-top: 2px dashed var(--ink-soft); }
 
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+.pair--three { grid-template-columns: repeat(3, 1fr); }
 .pair--uneven { grid-template-columns: 1.2fr 1fr; margin-top: 56px; }
 .pair img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--slab); }
 
@@ -236,6 +239,18 @@ figcaption { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-t
 .stage li { padding: 7px 0; border-top: 1px dashed var(--form); }
 .kpi { margin-top: 24px; border-collapse: collapse; width: 100%; font-size: 15px; }
 .kpi td { color: var(--chalk); font-weight: 500; white-space: nowrap; }
+
+/* 2027 plan: four quarters on one line */
+.road { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); }
+.road li { padding: 16px 24px 0 0; }
+.road p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+.road h3 { margin: 2px 0 6px; font-size: 18px; font-weight: 600; }
+.road .road__n { margin-top: 8px; color: var(--ink); }
+
+/* Simulation videos: one large, two small */
+.demo { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.demo figure:first-child { grid-column: 1 / -1; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--slab); }
 
 /* Vision: scroll-linked cost stack */
 .scrolly { display: grid; grid-template-columns: 5fr 7fr; gap: 0 64px; margin-top: 48px; }
@@ -315,6 +330,7 @@ figcaption { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-t
   .nav { display: none; }
   .lang { margin-left: auto; }
   .grid { grid-template-columns: 1fr; }
+  .road { grid-template-columns: 1fr 1fr; row-gap: 12px; }
   .viewer { grid-template-columns: 1fr; }
   .spec { grid-column: 1; grid-row: auto; margin-top: 16px; }
   .route { grid-template-columns: 1fr 1fr; row-gap: 32px; }
@@ -327,7 +343,7 @@ figcaption { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-t
   .dims text { display: none; }
   .facts, .stages, .people { grid-template-columns: 1fr; }
   .facts div + div, .stage + .stage, .people li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--form); margin-top: 18px; }
-  .pair, .pair--uneven { grid-template-columns: 1fr; }
+  .pair, .pair--three, .pair--uneven, .demo { grid-template-columns: 1fr; }
   .route { grid-template-columns: 1fr; }
   .viewer__img { min-height: 260px; }
   .plan__note, .plan__label { font-size: 22px; }

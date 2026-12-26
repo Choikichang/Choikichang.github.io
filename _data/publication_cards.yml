@@ -1,0 +1,36 @@
+# Cards at the top of /publications/ and /ko/publications/. Same card as projects.
+
+featured:
+  - title: { en: "RAMASC: A Retrieval-Augmented Multi-Agent Framework for Automated Structural Calculation" }
+    authors: "<strong>Choi, K.</strong>, Jeong, M., Kim, T., Kim, S., Baek, S., &amp; Kim, H."
+    meta: { en: "Advanced Engineering Informatics, 2026" }
+    image: /images/cards/ramasc.jpg
+    url: { en: "https://doi.org/10.1016/j.aei.2026.104698" }
+    label: { en: "Read the paper", ko: "논문 보기" }
+
+  - title: { en: "Retrieval Optimization for Construction Documents in Low-Resource Languages Using Contrastive Sentence Generation and Matryoshka Representation Learning" }
+    authors: "<strong>Choi, K.</strong>, Jeong, M., Shin, Y., Ma, J., Kim, K., &amp; Kim, H."
+    meta: { en: "Automation in Construction, 2025" }
+    image: /images/cards/construct-rag.jpg
+    url: { en: "https://www.sciencedirect.com/science/article/pii/S0926580525007897" }
+    label: { en: "Read the paper", ko: "논문 보기" }
+
+working:
+  - title: { en: "Masonry Dojo: Evaluating General-Purpose Large Language Models as Robot Policies for Precision Tasks in Construction" }
+    authors: "<strong>Choi, K.</strong>, &amp; Kim, H."
+    meta: { en: "Manuscript, 2026", ko: "원고, 2026" }
+    image: /images/cards/masonry-dojo.jpg
+    url: { en: /masonry-dojo/, ko: /masonry-dojo/ko/ }
+    label: { en: "See videos and results", ko: "영상과 결과 보기" }
+
+  - title: { en: "MANTA: Multivariate Attention Network for Short-Term Water-Level Forecasting" }
+    authors: "<strong>Choi, K.</strong>, Shin, Y., Kim, Y., Osman, K., &amp; Kim, H."
+    meta: { en: "SSRN preprint, under review, 2026", ko: "SSRN 프리프린트, 심사 중, 2026" }
+    image: /images/cards/manta-water.jpg
+    text:
+      en: "A real-time, location-independent forecasting framework for flood early warning, evaluated on nationwide water-level data under extreme fluctuation conditions."
+      ko: "홍수 조기 경보를 위한 실시간, 위치 독립적 수위 예측 프레임워크입니다. 극한 변동 조건의 전국 수위 데이터로 검증했습니다."
+    url: { en: "https://ssrn.com/abstract=6479487" }
+    label: { en: "Read on SSRN", ko: "SSRN에서 보기" }
+    url2: { en: "https://sil.manta-pado.store/" }
+    label2: { en: "Open the live system", ko: "실시간 시스템 보기" }

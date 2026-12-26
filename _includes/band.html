@@ -1,0 +1,17 @@
+{% comment %}
+  Band at the top of every page: the point-cloud manta with the page title over it.
+  Script: /assets/sea/sea.js. Styles and page transition: /_sass/layout/_band.scss.
+  Turn the whole thing off with manta_background in _config.yml.
+{% endcomment %}
+{% if site.manta_background %}
+{% include base_path %}
+{% assign band_title = page.title %}
+{% if page.layout == "talk" or page.layout == "splash" or page.layout == "cv-layout" or page.layout == "archive-taxonomy" or page.header.overlay_color or page.header.overlay_image %}
+  {% assign band_title = false %}
+{% endif %}
+<div class="band{% if page.url == "/" or page.url == "/ko/" %} band--home{% endif %}">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <script src="{{ base_path }}/assets/sea/sea.js"></script>
+  <div class="band__in">{% if band_title %}<h1 class="band__title">{{ band_title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>{% endif %}</div>
+</div>
+{% endif %}

@@ -1,0 +1,141 @@
+/* ==========================================================================
+   BAND (manta header) AND PAGE TRANSITION
+   ========================================================================== */
+
+html.manta-on {
+  --band-bg: #e9eef2;
+  --band-ink: #14263b;
+  --mast-bg: rgba(255, 255, 255, 0.95);
+}
+
+html.manta-on[data-theme="dark"] {
+  --band-bg: #23282e;
+  --band-ink: #f2f6f9;
+  --mast-bg: rgba(50, 54, 60, 0.96);
+}
+
+.band {
+  position: relative;
+  overflow: hidden;
+  height: 32vh;
+  min-height: 230px;
+  max-height: 330px;
+  background: var(--band-bg);
+}
+
+.band--home {
+  height: 54vh;
+  min-height: 340px;
+  max-height: 560px;
+}
+
+/* Same size on every page, so the manta stays put when the band changes height. */
+#sea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62vh;
+  min-height: 420px;
+  max-height: 660px;
+}
+
+.band__in {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  max-width: $x-large;
+  margin: 0 auto;
+  padding: 0 1em 26px;
+  pointer-events: none;
+}
+
+.band__title {
+  width: fit-content;
+  margin: 0;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--band-ink);
+  word-break: keep-all;
+}
+
+.manta-on {
+  .masthead {
+    background: var(--mast-bg);
+    animation: none;
+
+    &::after { display: none; }
+  }
+
+  .greedy-nav,
+  .masthead__menu-item { background: transparent; }
+
+  .greedy-nav .hidden-links .masthead__menu-item { background: var(--global-bg-color); }
+
+  .sheet { @include clearfix; }
+
+  /* The browser animates the whole page change, so the old fade-ins go. */
+  #main { margin-top: 0; padding-top: 2em; animation: none; }
+  .page__footer { animation: none; }
+
+  /* The profile used to be pinned to the window and would cover the band. */
+  .sidebar.sticky {
+    @media screen and (min-width: $sidebar-screen-min-width) {
+      position: -webkit-sticky;
+      position: sticky;
+      top: $masthead-height;
+      height: auto;
+      max-height: calc(100vh - #{$masthead-height});
+      padding-top: 0;
+    }
+  }
+}
+
+/* Page transition: the title carries over, the content rises a little.
+   Browsers without cross-page transitions simply load the next page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+.manta-on .masthead { view-transition-name: masthead; }
+.band__title { view-transition-name: title; }
+.sheet { view-transition-name: sheet; }
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-group(masthead) { z-index: 2; }
+
+/* Keep the old page solid underneath while the new one fades in on top, so the
+   band never washes out to white halfway. */
+::view-transition-old(root),
+::view-transition-old(masthead) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root),
+::view-transition-new(masthead) {
+  animation: band-in 0.3s ease-out both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(title),
+::view-transition-new(title) {
+  width: auto;
+  height: 100%;
+}
+
+::view-transition-old(title),
+::view-transition-old(sheet) { animation: band-out 0.16s ease-in both; }
+
+::view-transition-new(title) { animation: band-in 0.3s 0.08s ease-out both; }
+::view-transition-new(sheet) { animation: band-rise 0.42s 0.06s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes band-out { to { opacity: 0; } }
+@keyframes band-in { from { opacity: 0; } }
+@keyframes band-rise { from { opacity: 0; transform: translateY(26px); } }

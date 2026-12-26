@@ -32,6 +32,7 @@
     <nav class="nav" aria-label="Main">
       <a href="#localize">Localization</a>
       <a href="#learning">Learning</a>
+      <a href="#demo">Videos</a>
       <a href="#robot">Robot</a>
       <a href="#progress">Progress</a>
       <a href="#vision">Vision</a>
@@ -53,6 +54,7 @@
       <a class="btn" href="mailto:amki1027@yonsei.ac.kr?subject=MANTA%20Robotics%20investor%20materials">Request investor deck</a>
       <a class="link" href="#localize">See the technology</a>
     </p>
+    <p class="hero__note">We send our investor deck by email on request.</p>
   </div>
 
   <figure class="elevation">
@@ -101,7 +103,7 @@
     <!-- chalk line: snapped once on load -->
     <div class="chalk" aria-hidden="true"><span class="chalk__line"></span></div>
     <figcaption class="wrap elevation__cap">
-      <span>Photorealistic rendering of the current L1 v3 design. The aluminum prototype is being built. Dimensions in mm.</span>
+      <span>Photorealistic rendering of the current L1 v3 design. Photos of the real arm are in the Robot section. Dimensions in mm.</span>
       <span class="elevation__tol">Target placement error against the chalk line: within 2 mm</span>
     </figcaption>
   </figure>
@@ -112,11 +114,11 @@
   <div class="wrap grid">
     <h2 id="why-h" class="sec__h">The trade that stops when nobody shows up</h2>
     <div class="sec__body">
-      <p>Masonry is among the fastest-aging and fastest-rising-wage trades in Korean construction. Bricklaying robots exist, but most are truck-mounted machines for exterior walls. No robot yet passes through an apartment door to build bathroom and balcony walls. That gap is where we start.</p>
+      <p>Masonry is among the fastest-aging and fastest-rising-wage trades in Korean construction. Bricklaying robots exist, but they are truck-mounted machines or robots that build exterior and garden walls outdoors. No robot yet passes through an apartment door to build bathroom and balcony walls. That gap is where we start.</p>
       <dl class="facts">
         <div><dt>29.4%</dt><dd>of skilled construction workers are 60 or older<small>Construction Workers Mutual Aid Association, May 2026</small></dd></div>
-        <div><dt>KRW 270k</dt><dd>daily wage of a mason<small>Construction wage survey, H1 2026</small></dd></div>
-        <div><dt>KRW 600B</dt><dd>annual in-unit masonry spend in new apartments<small>240k to 270k units started per year × KRW 2.3M per unit. Our estimate.</small></dd></div>
+        <div><dt>KRW 283k</dt><dd>average daily construction wage, up from KRW 175k ten years ago<small>Construction Association of Korea wage survey, H2 2016 and H2 2026, all trades</small></dd></div>
+        <div><dt>KRW 420B</dt><dd>annual in-unit masonry spend in new apartments<small>About 183,000 units due for move-in in 2026 (KB Real Estate) × KRW 2.3M per unit. Our estimate.</small></dd></div>
       </dl>
     </div>
   </div>
@@ -157,7 +159,11 @@
       </figcaption>
     </figure>
 
-    <div class="pair">
+    <div class="pair pair--three">
+      <figure>
+        <img src="../assets/chalk-detect.jpg" width="461" height="391" loading="lazy" alt="Photo of a concrete floor on site with detected chalk lines drawn in red">
+        <figcaption>Chalk lines detected in a photo of a real site floor. Red marks the detected lines. F1 0.902.</figcaption>
+      </figure>
       <figure>
         <img src="../assets/vision-detect.jpg" width="1200" height="500" loading="lazy" alt="Two camera views, wrist and fixed, with placement targets detected as green and blue masks">
         <figcaption>Lab test detecting placement targets from the wrist and fixed cameras. About 28 FPS.</figcaption>
@@ -181,7 +187,7 @@
       </figure>
     </div>
     <div class="sec__body">
-      <p>Conventional industrial robots are programmed point by point and must be retaught whenever the task changes. Our robot learns by watching skilled workers. A new task needs 50 to 100 demonstrations for an initial policy, and the same robot takes on another process by changing its tool.</p>
+      <p>Conventional industrial robots are programmed point by point and must be retaught whenever the task changes. Our robot learns by watching skilled workers. Along with video and motion, we record why the worker placed the block that way. We have passed 1,000 demonstrations on the real robot. A new task needs 50 to 100 demonstrations for an initial policy, and the same robot takes on another process by changing its tool.</p>
       <ol class="steps">
         <li><h3>First-person demonstrations</h3><p>Skilled workers record their hands, gaze and work with a head-mounted camera.</p></li>
         <li><h3>Teleoperation</h3><p>Operators drive the robot with a leader arm to collect demonstrations from the robot's point of view.</p></li>
@@ -193,12 +199,39 @@
   </div>
 </section>
 
+<!-- Simulation demo -->
+<section class="sec" id="demo" aria-labelledby="demo-h">
+  <div class="wrap grid">
+    <h2 id="demo-h" class="sec__h">Reading chalk lines and laying bricks</h2>
+    <div class="sec__body">
+      <p>In a simulated site, the robot arm reads the chalk lines through its cameras and lays three bricks. These videos come from Masonry Dojo, a study from our lab in which the language model Claude Opus 5.6 controls the arm. The arm shown is a commercial FR5 model, not the MANTA arm. Without masonry demonstrations, it placed all three bricks within 5 mm in 99 of 100 scenes.</p>
+      <p><a class="link" href="../../masonry-dojo/">See the Masonry Dojo study</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="demo">
+      <figure>
+        <video controls muted loop playsinline preload="metadata" width="1280" height="720" poster="../../masonry-dojo/assets/poster-recovery.jpg" src="../../masonry-dojo/assets/demo-recovery.mp4" aria-label="The arm recovers a dropped brick and finishes the course"></video>
+        <figcaption>The arm finds a dropped brick, picks it up again and lays it in the open slot. Isaac Sim, 2x speed.</figcaption>
+      </figure>
+      <figure>
+        <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../../masonry-dojo/assets/poster-precise.jpg" src="../../masonry-dojo/assets/demo-precise.mp4" aria-label="Precise placement"></video>
+        <figcaption>The arm adjusts its grip on the first brick several times before moving it. 2x speed.</figcaption>
+      </figure>
+      <figure>
+        <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../../masonry-dojo/assets/poster-fast.jpg" src="../../masonry-dojo/assets/demo-fast.mp4" aria-label="Fast placement"></video>
+        <figcaption>The arm lays three bricks quickly, one after another. 2x speed.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- Robot -->
 <section class="sec" id="robot" aria-labelledby="robot-h">
   <div class="wrap grid">
     <h2 id="robot-h" class="sec__h">We design and build our own arm</h2>
     <div class="sec__body">
-      <p>Commercial cobots have closed controllers that make learned policies hard to deploy, and the arm alone costs over KRW 40M. So we designed our own. A 3D-printed version validated actuation and imitation learning, and we are now moving to an aluminum structure. One arm costs about KRW 3M to build.</p>
+      <p>Commercial cobots have closed controllers that make learned policies hard to deploy, and the arm alone costs over KRW 40M. So we designed our own. We designed and assembled a working MVP that validated actuation and imitation learning, and we are now moving to an aluminum structure. One arm costs about KRW 2M to build.</p>
     </div>
   </div>
 
@@ -224,15 +257,15 @@
           <tr><th scope="row">Wrist camera</th><td>GoPro HERO11</td></tr>
           <tr><th scope="row">Links</th><td>Aluminum plate truss</td></tr>
           <tr><th scope="row">Reach</th><td>Approx. 430 mm</td></tr>
-          <tr><th scope="row">Build cost</th><td>Approx. KRW 3M per arm</td></tr>
+          <tr><th scope="row">Build cost</th><td>Approx. KRW 2M per arm</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="pair pair--uneven">
       <figure>
-        <img src="../assets/proto-arm.jpg" width="1800" height="990" loading="lazy" alt="The white 3D-printed robot arm on a lab bench, with two truss links and a gripper on a vertical ball-screw rail">
-        <figcaption>3D-printed prototype used to validate actuation and imitation learning in the lab.</figcaption>
+        <img src="../assets/mvp-arm.jpg" width="1207" height="903" loading="lazy" alt="The robot arm on a lab bench, with two white truss links on a vertical rail and a metal gripper next to a concrete block">
+        <figcaption>The finished robot arm MVP, under test with a concrete block in the lab.</figcaption>
       </figure>
       <figure>
         <img src="../assets/concept-mobile.jpg" width="1672" height="941" loading="lazy" alt="Concept image of a mobile masonry robot next to a block wall in a concrete interior">
@@ -248,6 +281,11 @@
     <h2 id="prog-h" class="sec__h">Where we are</h2>
     <div class="sec__body">
       <p>Core technologies are validated in the lab, at TRL 3. Next we aim to reach TRL 6 through an on-site proof of concept.</p>
+      <dl class="facts">
+        <div><dt>0.914</dt><dd>block placement IoU on the real robot<small>Average overlap between the target and the placed block. Closer to 1 is better.</small></dd></div>
+        <div><dt>1,000+</dt><dd>demonstrations on the real robot<small>The goal is 10,000 by the end of 2027.</small></dd></div>
+        <div><dt>0.902</dt><dd>F1 score for chalk-line detection on site photos<small>The baseline model scores 0.489. Closer to 1 is better.</small></dd></div>
+      </dl>
     </div>
   </div>
   <div class="wrap">
@@ -255,17 +293,18 @@
       <section class="stage stage--done" aria-labelledby="st1">
         <h3 id="st1">Done</h3>
         <ul>
-          <li>Teleoperation demonstration data collected</li>
+          <li>1,000+ demonstrations collected on the real robot</li>
           <li>Imitation-learning policy trained and run on hardware</li>
-          <li>Robot arm designed and 3D-printed prototype built</li>
+          <li>Robot arm MVP designed and built</li>
           <li>15 kg member placed in about 1 minute in simulation, 1.5 to 2 times human speed</li>
-          <li>One patent granted, one pending, international journal papers</li>
+          <li>One patent granted, two robot patents pending, two international journal papers</li>
         </ul>
       </section>
       <section class="stage stage--now" aria-labelledby="st2">
         <h3 id="st2">In progress</h3>
         <ul>
           <li>Moving to an aluminum structure</li>
+          <li>Mounting the arm on a mobile base</li>
           <li>Mortar pump and dispensing arm</li>
           <li>Digital twin</li>
           <li>Measuring masonry cycle time and accuracy</li>
@@ -274,8 +313,8 @@
       <section class="stage stage--next" aria-labelledby="st3">
         <h3 id="st3">Next</h3>
         <ul>
-          <li>Site-ready prototype robot</li>
-          <li>12-month PoC on an apartment site</li>
+          <li>Trial in a mock-up apartment unit</li>
+          <li>PoC on a contractor's site</li>
         </ul>
         <table class="kpi">
           <caption>PoC targets</caption>
@@ -287,6 +326,12 @@
         </table>
       </section>
     </div>
+    <ol class="road" aria-label="2027 development plan">
+      <li><p class="road__q">Q1 2027</p><h3>Integrated robot</h3><p>Mount the arm on the mobile base.</p><p class="road__n">Target of 2,000 demonstrations in total</p></li>
+      <li><p class="road__q">Q2</p><h3>Mock-up unit trial</h3><p>Build one full wall without stopping and measure speed and quality.</p><p class="road__n">Target of 3,000 demonstrations in total</p></li>
+      <li><p class="road__q">Q3</p><h3>Contractor site trial</h3><p>Work on a general contractor's site and settle safety and operating rules.</p><p class="road__n">Target of 5,000 demonstrations in total</p></li>
+      <li><p class="road__q">Q4</p><h3>AI model for construction</h3><p>Finish our own model and run it on the site robot.</p><p class="road__n">Target of 10,000 demonstrations in total</p></li>
+    </ol>
   </div>
 </section>
 
@@ -296,6 +341,7 @@
     <h2 id="vis-h" class="sec__h">Same pipeline, new tools</h2>
     <div class="sec__body">
       <p>Chalk-line and wall perception, learning from demonstration and learning in simulation carry over from trade to trade. What changes is the tool at the end of the arm and the training data. We take what we prove in masonry to interior finishing, then to module factories and the whole site.</p>
+      <p>Sidewalk paving starts alongside masonry. It uses the same block-placing skill, and the customers are local governments.</p>
     </div>
   </div>
   <div class="wrap scrolly" data-step="1">
@@ -315,36 +361,36 @@
       </div>
       <p class="tally" aria-live="polite">
         <span class="tally__label">Construction spend our robots address</span>
-        <strong class="tally__num">KRW <span data-tally>1.0</span>T</strong>
+        <strong class="tally__num">KRW <span data-tally>0.7</span>T</strong>
         <span class="tally__share">per year, <span data-share>6.6</span>% of building cost</span>
       </p>
     </div>
 
     <ol class="steps-v">
-      <li class="step" data-step="1" data-tally="1.0" data-share="6.6">
+      <li class="step" data-step="1" data-tally="0.7" data-share="6.6">
         <h3>Masonry</h3>
-        <p class="step__fig">6.6% of building cost, about KRW 1.0T a year</p>
+        <p class="step__fig">6.6% of building cost, about KRW 0.7T a year</p>
         <p>We start with non-load-bearing walls inside apartment units: bathrooms, balconies, shafts and partitions. It is the hardest trade to staff and the one with the clearest chalk-line reference.</p>
       </li>
-      <li class="step" data-step="2" data-tally="4.3" data-share="28.1">
+      <li class="step" data-step="2" data-tally="3.2" data-share="28.1">
         <h3>Interior finishing</h3>
-        <p class="step__fig">28.1% cumulative, about KRW 4.3T a year</p>
+        <p class="step__fig">28.1% cumulative, about KRW 3.2T a year</p>
         <p>Next come plastering, tiling, painting, waterproofing and fit-out. Each is repetitive work referenced to chalk lines and walls. The perception and learning stay the same. Only the tool and the demonstrations change.</p>
       </li>
-      <li class="step" data-step="3" data-tally="6.1" data-share="39.5">
+      <li class="step" data-step="3" data-tally="4.4" data-share="39.5">
         <h3>Module factories and installation</h3>
-        <p class="step__fig">39.5% cumulative, about KRW 6.1T a year</p>
+        <p class="step__fig">39.5% cumulative, about KRW 4.4T a year</p>
         <p>With a welding torch and a vacuum panel gripper, the same arm assembles frames and installs wall panels in off-site module factories. We then bring those assembly and installation skills back to metal work, windows and doors on site.</p>
       </li>
-      <li class="step" data-step="4" data-tally="15.4" data-share="100">
+      <li class="step" data-step="4" data-tally="11.3" data-share="100">
         <h3>The whole site</h3>
-        <p class="step__fig">About KRW 15T a year in apartment building cost</p>
+        <p class="step__fig">About KRW 11.3T a year in apartment building cost</p>
         <p>The goal is all of building construction, structure and earthwork included. The demonstrations and work data from every site become the starting point for the next trade.</p>
       </li>
     </ol>
   </div>
   <div class="wrap">
-    <p class="note">Shares cover the 19 trades of Korean apartment building work, shown as the top 10 trades plus the other 9 combined. Amounts are our estimate: about 250,000 units started per year times about KRW 61.5M of building cost per unit. The per-unit cost is the SH Godeok-Gangil Block 4 masonry cost of KRW 4.06M per unit divided by the 6.6% masonry share.</p>
+    <p class="note">Shares cover the 19 trades of Korean apartment building work, shown as the top 10 trades plus the other 9 combined. Amounts are our estimate: about 183,000 units due for move-in in 2026 times about KRW 61.5M of building cost per unit. The per-unit cost is the SH Godeok-Gangil Block 4 masonry cost of KRW 4.06M per unit divided by the 6.6% masonry share. Masonry here covers the whole building, so it is larger than the KRW 420B in-unit figure above.</p>
   </div>
 </section>
 
@@ -359,18 +405,18 @@
   <div class="wrap">
     <ul class="people">
       <li>
-        <h3>Kichang Choi <span>CEO</span></h3>
-        <p class="people__role">Leads the company, robot design, learning models</p>
+        <h3>Kichang Choi <span>Co-founder</span></h3>
+        <p class="people__role">Robot design and control, AI development</p>
         <p>Ph.D. candidate in Civil and Environmental Engineering, Yonsei University. 3.5 years in construction management at Ssangyong E&amp;C. First author in Automation in Construction and Advanced Engineering Informatics. Runs a nationwide water-level forecasting service unattended, 24 hours a day.</p>
       </li>
       <li>
         <h3>Hyunwook Park <span>Co-founder</span></h3>
-        <p class="people__role">Action models, simulation learning, finance</p>
+        <p class="people__role">Perception and control learning, business analysis</p>
         <p>Integrated M.S./Ph.D. student, Yonsei University. 1 year 8 months in building construction at DL E&amp;C. CFA Level I, licensed Architectural Engineer.</p>
       </li>
       <li>
         <h3>Dayeon Kang <span>Co-founder</span></h3>
-        <p class="people__role">Demonstration data, business development</p>
+        <p class="people__role">Business development, overseas parts sourcing</p>
         <p>M.S. student, Yonsei University. Previously at an AI startup. Excellence Award, LH National Land Development Technology Competition.</p>
       </li>
     </ul>
@@ -383,7 +429,7 @@
   <div class="wrap grid">
     <h2 id="contact-h" class="sec__h">Let's talk</h2>
     <div class="sec__body">
-      <p>We will send our investor deck and prototype videos by email. We are also looking for contractors and module manufacturers to run a site PoC with us.</p>
+      <p>We send our investor deck by email on request. You can ask for prototype videos too. We are also looking for contractors and module manufacturers to run a site PoC with us.</p>
       <p class="contact">
         <a class="btn" href="mailto:amki1027@yonsei.ac.kr?subject=MANTA%20Robotics%20investor%20materials">amki1027@yonsei.ac.kr</a>
       </p>
